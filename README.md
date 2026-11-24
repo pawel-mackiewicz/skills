@@ -30,6 +30,7 @@ If Codex does not show a skill after installation, restart it.
 | Skill | Purpose |
 | --- | --- |
 | `building-pydantic-ai-agents` | Build agents with Pydantic AI. |
+| `check-domain-rules` | Review current changes for domain rules outside the domain layer. |
 | `domain-modeling` | Keep domain terms and decisions clear. |
 | `grill-with-docs` | Stress-test a design and record its domain decisions. |
 | `grilling` | Work through a plan's open decisions. |
