@@ -34,10 +34,11 @@ If Codex does not show a skill after installation, restart it.
 | `domain-modeling` | Keep domain terms and decisions clear. |
 | `grill-with-docs` | Stress-test a design and record its domain decisions. |
 | `grilling` | Work through a plan's open decisions. |
-| `implement` | Turn agreed behavior into working application code. |
+| `implement` | Implement agreed backend, frontend, or full-stack behavior using existing app conventions. |
 | `modularize` | Clarify business boundaries and extract modules incrementally. |
 | `prototype` | Explore a design question with a throwaway prototype. |
 | `research` | Investigate primary sources and save the findings. |
+| `review-boundaries` | Review implementation boundaries in a fresh context. |
 | `setup-matt-pocock-skills` | Set up a project's issue tracker and domain docs. |
 | `to-spec` | Turn agreed decisions into a specification. |
 | `to-tickets` | Split a specification into implementation tickets. |

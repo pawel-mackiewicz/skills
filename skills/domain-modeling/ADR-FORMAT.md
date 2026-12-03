@@ -1,8 +1,17 @@
 # ADR Format
 
+ADRs record significant design choices and the reasons behind them.
+
 ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
 
 Create the `docs/adr/` directory lazily: only when the first ADR is needed.
+
+## Where information belongs
+
+- **ADRs:** design decisions, their context, trade-offs, and non-obvious constraints.
+- **Usage docs:** current behavior and how to use it.
+- **Code comments and docstrings:** immediate purpose or a non-obvious constraint; link to an ADR for wider rationale.
+- **Change descriptions and issue notes:** routine refactors, dependency updates, implementation progress, and verification results.
 
 ## Template
 
@@ -25,6 +34,7 @@ Only include these when they add genuine value. Most ADRs won't need them.
 ## Numbering
 
 Scan `docs/adr/` for the highest existing number and increment by one.
+When a decision changes, record its replacement and link to it from the original ADR.
 
 ## When to offer an ADR
 
@@ -38,6 +48,7 @@ If a decision is easy to reverse, skip it: you'll just reverse it. If it's not s
 
 ### What qualifies
 
+- **Privacy rules and operational policies.** Data exposure boundaries or a shared retry budget whose rationale affects future changes.
 - **Architectural shape.** "We're using a monorepo." "The write model is event-sourced, the read model is projected into Postgres."
 - **Integration patterns between contexts.** "Ordering and Billing communicate via domain events, not synchronous HTTP."
 - **Technology choices that carry lock-in.** Database, message bus, auth provider, deployment target. Not every library: just the ones that would take a quarter to swap out.

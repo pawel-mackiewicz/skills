@@ -1,25 +1,34 @@
 ---
 name: implement
-description: Implement an agreed feature, fix, ticket, or prototype in the real application. Use when the user asks for working code, including turning an approved prototype into a functional screen. Follow existing app conventions and verify the completed behavior; use a design or planning skill when the behavior is still being explored.
+description: Implement an agreed backend, frontend, or full-stack feature, fix, ticket, or prototype in the real application. Use when the user asks for working code. Follow existing app conventions and verify the completed behavior; use a design or planning skill when the behavior is still being explored.
 ---
 
 # Implement
 
 Turn the agreed behavior into working application code. Read the task and accepted decisions, then follow the instructions and patterns in each repository being changed.
 
+## Choose the relevant guidance
+
+- Read [BACKEND.md](BACKEND.md) for business rules, application use cases, APIs, persistence, or background processing. This also applies to application and storage logic that runs locally in a client app.
+- Read [FRONTEND.md](FRONTEND.md) for screens, components, presentation state, user interactions, or implementing an approved mockup.
+- For work spanning both, read both guides and trace the contract between them. Choose by the behavior being changed, not by repository or directory names.
+
+Load only the guidance relevant to the task. These guides describe responsibilities; use the project's existing language, framework, architecture, and execution model.
+
 ## Integrate with the app
 
-- Treat an approved prototype as a reference for behavior and appearance. Preserve the selected layout and review comments while using the app's existing components, visual language, accessibility standards, and architecture.
-- Connect the real routes, authentication, data reads, and writes through the existing application and API contracts. Keep prototype fixtures, fixed example dates, debug controls, and auth bypasses out of production code.
-- Handle loading, missing data, validation, failed reads and writes, and any confirmation required by the contract. Do not report success when a write or a required refresh fails; preserve the user's input when a request fails.
-
-## UI requirements
-
-- Use the app's existing internationalization system. Keep all user-facing text in translation dictionaries, including accessible labels, validation errors, status messages, notifications, and modal copy. Format displayed dates and times with the active locale; keep API date keys and business timezones unchanged. Store message keys or structured events so visible messages update when the locale changes.
-- Put each modal or dialog in a separate component file with its own markup and styles. Keep page-level API calls and business state outside the modal; pass data and handle explicit events. Preserve keyboard interaction, focus trapping, and focus return.
+- Start with the closest existing flow and its tests. Identify the entry point, business rules, data reads and writes, and observable result before editing; expand discovery only when the change requires it.
+- Implement the smallest complete path through the affected layers, including registration, dependency wiring, callers, and affected mocks. Follow existing contracts and make intentional contract changes consistent across their consumers.
+- Preserve the app's storage, synchronization, and execution model. Put behavior in the layer that already owns it and reuse existing abstractions before adding new ones.
+- Add concise "why" comments next to code that implements business rules or policy decisions. Explain the business goal, stakeholder interest, or constraint behind the behavior using the agreed requirements; focus on rationale the code alone cannot convey. Update these comments when the rule changes.
+- Keep comments and docstrings focused on the current purpose or reason, stated directly in simple language. Omit unnecessary exclusions, comparisons with old behavior, and implementation history. For example, prefer `"""Preview editable instructions"""` over `"""Preview editable instructions without history or retired business hours."""`. Mention an exclusion only when it is needed to understand a rule or constraint.
+- Connect real application services and data sources. Keep prototype fixtures, fixed example dates, debug controls, and auth bypasses out of production code.
+- Handle validation, missing data, and failures according to the contract. Distinguish a failed write from a successful write followed by a failed refresh or delivery, so callers can recover without repeating a completed operation.
 
 ## Verify and finish
 
-- Verify the user-visible flow through the real app code. Use isolated API responses or test data when exercising writes. Check persistence after reload, failures, and required confirmation flows; for UI changes, also check keyboard use and responsive layouts.
-- Add or update behavior tests where the change needs coverage, using the repository's style, and run the checks appropriate to the change. Update concise implementation docs and the task's status only when the behavior is complete.
+- Verify the behavior through its real entry point and affected boundaries. Use isolated dependencies or test data when exercising writes; include the relevant checks from the selected guides.
+- Add or update tests where the changed behavior needs coverage, using the repository's style. Focus on observable outcomes and meaningful failure cases, and run checks appropriate to the change.
+- After every implementation and its checks, run [Review boundaries](../review-boundaries/SKILL.md) in a fresh-context subagent before reporting completion. Give it the task requirements and change scope, without implementation reasoning or suggested findings. Address concrete violations within the task and verify fixes; report larger design proposals as follow-ups.
+- Update concise usage docs and the task's status only when the behavior is complete. Record significant design decisions and their rationale in the project's ADRs; follow [ADR guidance](../domain-modeling/ADR-FORMAT.md) for what belongs there.
 - When committing is authorized, commit only the task's changes after the required checks pass. Use a one-line conventional commit message. Report what works, what was verified, and any remaining limitation.
