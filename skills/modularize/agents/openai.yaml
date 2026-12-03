@@ -1,0 +1,3 @@
+interface:
+  display_name: "Modularize"
+  short_description: "Clarify boundaries and extract business modules"
