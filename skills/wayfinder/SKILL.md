@@ -25,7 +25,9 @@ The map is an **index**, not a store. It lists the decisions made and points at 
 
 ### The map body
 
-The whole map at low resolution, loaded once per session. Open tickets are **not** listed: they are open child issues, found by query.
+The whole map at low resolution, loaded once per session. Keep the visual status overview in sync when tickets are created, split, resolved, or moved out of scope. Query child issues to choose the frontier.
+
+Use the groups below with checked boxes for delivered work and unchecked boxes for work still ahead. Omit empty groups and keep the overview within the map's scope. Completed research and decisions go under **🧭 Completed planning**; their implementation stays unchecked under **⬜ To implement** until delivered.
 
 ```markdown
 ## Destination
@@ -36,11 +38,27 @@ The whole map at low resolution, loaded once per session. Open tickets are **not
 
 <domain; skills every session should consult; standing preferences for this effort>
 
+## Tasks
+
+### ✅ Implemented / completed
+
+- [x] [<delivered task title>](link): <what is complete>
+
+### ⬜ To implement
+
+- [ ] [<planned task title>](link): <what remains, including dependencies>
+
+### 🧭 Open planning
+
+- [ ] [<open decision title>](link): <what still needs deciding>
+
 ## Decisions so far
 
-<!-- the index: one line per closed ticket, enough to judge relevance, then zoom the link for the detail the ticket holds -->
+### 🧭 Completed planning
 
-- [<closed ticket title>](link): <one-line gist of the answer>
+<!-- one line per resolved research or decision ticket; link to its answer -->
+
+- [x] [<resolved ticket title>](link): <one-line gist of the answer>
 
 ## Not yet specified
 
