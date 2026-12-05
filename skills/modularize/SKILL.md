@@ -25,14 +25,16 @@ that change together.
 ## Refactor in order
 
 1. Define responsibilities, owners and dependency direction.
-2. Make the chosen boundary explicit in the existing code by separating mixed
-   responsibilities.
-3. Extract the module, updating callers and wiring. Remove superseded paths and
-   verify its dependencies and existing behavior through relevant entry points.
+2. Choose one business use case. Describe every participating module's part
+   and the intended flow, then review that high-level plan before implementation.
+3. Extract all participating modules' parts of that use case, updating callers
+   and wiring. Remove superseded paths and verify the whole flow before choosing
+   another use case.
 
-Apply steps 2 and 3 incrementally, one module at a time. Physical separation should
-reflect ownership; moving files alone does not establish a boundary. Keep required
-atomic operations intact across modules.
+Move the behavior needed for the chosen use case, including its domain classes
+and rules. Update other consumers when shared definitions move. Physical
+separation should reflect ownership; keep required atomic operations intact
+across modules.
 
 ## Match the requested scope
 

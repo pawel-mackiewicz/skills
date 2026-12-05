@@ -1,3 +1,3 @@
 interface:
   display_name: "Extract Use Case"
-  short_description: "Extract one module's part of a business use case"
+  short_description: "Extract a use case across its business modules"

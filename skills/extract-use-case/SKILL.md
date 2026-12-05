@@ -1,6 +1,6 @@
 ---
 name: extract-use-case
-description: Extract a module's part of one business use case from an agreed modularize plan. Use when moving an operation and its domain rules into their owner, including when the use case coordinates several modules.
+description: Extract one business use case across all participating modules from an agreed modularize plan. Use when moving its operations and domain rules into their owners while preserving the complete workflow.
 ---
 
 # Extract one use case
@@ -8,9 +8,11 @@ description: Extract a module's part of one business use case from an agreed mod
 Read the project's plan from [modularize](../modularize/SKILL.md), including
 the ownership map, dependency direction, and progress so far.
 Start with the user's chosen use case or the next clear one in the plan. If the
-plan names only a module, choose one user-visible or system-triggered outcome
-and identify the steps the target module owns. A single use case can call
-several modules. Ask if ownership of a step is unclear and changes the extraction.
+plan names only a module, choose one user-visible or system-triggered outcome.
+Identify every participating module and review its responsibility and the
+intended flow before implementation. Ask if unclear ownership changes the
+extraction. Finish all participating modules' parts before choosing another
+use case.
 
 ## Follow the working path
 
@@ -19,16 +21,17 @@ what it saves or sends, and when the caller can report success. Use existing
 tests to establish behavior, including what happens if a step fails.
 
 Map each step to its owner. For a receptionist reply, Messaging records and
-sends the submitted text. After the gateway accepts it, the application use case
-marks pending drafts as used and commits both database changes together.
-Messaging can send a reply without knowing about drafts. Other flows that use
-the same message type may need import updates and can be extracted separately.
+sends the submitted text. After the gateway accepts it, Booking assistance
+marks pending drafts as used. The application workflow coordinates both and
+commits their database changes together. Messaging can send a reply without
+knowing about drafts. Other flows that use the same message type may need
+import updates and can be extracted separately.
 
-## Move ownership into the module
+## Move each part to its owner
 
-- Extract the steps the target module owns behind an entry point the use case
-  can call. Move the domain classes and invariants owned by that module with
-  them. Update consumers to use the same definitions.
+- Extract each participating module's steps behind an entry point the use case
+  can call. Move its domain classes and invariants with them. Update consumers
+  to use the same definitions.
 - Inspect each service on the path before moving it. Put business decisions on
   the domain types that own them, coordinate writes in the application layer,
   and keep external I/O in adapters. Remove forwarding services once their
