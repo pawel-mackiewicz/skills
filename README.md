@@ -32,6 +32,7 @@ If Codex does not show a skill after installation, restart it.
 | `building-pydantic-ai-agents` | Build agents with Pydantic AI. |
 | `check-domain-rules` | Review current changes for domain rules outside the domain layer. |
 | `domain-modeling` | Keep domain terms and decisions clear. |
+| `extract-use-case` | Extract a module's part of one business use case from an agreed plan. |
 | `grill-with-docs` | Stress-test a design and record its domain decisions. |
 | `grilling` | Work through a plan's open decisions. |
 | `implement` | Implement agreed backend, frontend, or full-stack behavior using existing app conventions. |

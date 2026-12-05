@@ -40,6 +40,5 @@ For planning, produce a short ownership map and the high-level order above in th
 project's planning format. Leave package layout, exact interfaces and extraction
 order to the implementer unless the user asks for those details.
 
-For implementation, apply the agreed boundaries in working code and update concise
-documentation. Verify behavior and dependency boundaries with checks appropriate
-to the change.
+For implementation, use [Extract one use case](../extract-use-case/SKILL.md)
+to carry the plan into working code one business operation at a time.
