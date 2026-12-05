@@ -5,14 +5,17 @@ description: Extract one business use case across all participating modules from
 
 # Extract one use case
 
-Read the project's plan from [modularize](../modularize/SKILL.md), including
-the ownership map, dependency direction, and progress so far.
+Read the project's [modularize](../modularize/SKILL.md) plan and progress.
 Start with the user's chosen use case or the next clear one in the plan. If the
 plan names only a module, choose one user-visible or system-triggered outcome.
-Identify every participating module and review its responsibility and the
-intended flow before implementation. Ask if unclear ownership changes the
-extraction. Finish all participating modules' parts before choosing another
-use case.
+
+Before extraction, define every business module involved in that use case,
+including owners not yet present in the code. Describe each module's steps,
+domain rules, dependencies and exchanged information. Review this high-level
+plan with the user before implementation, reusing already agreed decisions.
+Leave exact interfaces and package layout to implementation. Ask if unclear
+ownership changes the extraction. Finish all participating modules' parts
+before choosing another use case.
 
 ## Follow the working path
 
@@ -34,8 +37,9 @@ import updates and can be extracted separately.
   to use the same definitions.
 - Inspect each service on the path before moving it. Put business decisions on
   the domain types that own them, coordinate writes in the application layer,
-  and keep external I/O in adapters. Remove forwarding services once their
-  callers use the owning operation directly.
+  and keep external I/O in adapters. Add concise comments for business reasons
+  the code alone does not explain. Remove forwarding services once their callers
+  use the owning operation directly.
 - Keep cross-module sequencing and the transaction with the application workflow
   that owns the outcome. Preserve lock scope, the order of external calls, which
   writes commit or roll back together, and when success can be reported.
@@ -55,7 +59,8 @@ workflow, also check what happens to later steps when an earlier operation fails
 Check all importers of moved types and search for callers that still bypass
 the new operation. Review the dependency direction against the ownership map.
 
-Document the extracted operation at its entry point. Update the existing plan
-with what now lives in the module, what verifies it,
-and which use cases remain. Fix boundary findings that affect this outcome.
+Document each public operation's purpose and return contract at its entry
+point, including the meaning of `None` or other early-exit results. Update the
+existing plan with what now lives in each module, what verifies it, and which
+use cases remain. Fix boundary findings that affect this outcome.
 Record adjacent workflows for a later extraction and stop at the agreed slice.
