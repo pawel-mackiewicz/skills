@@ -1,6 +1,6 @@
 ---
 name: modularize
-description: "Clarify business boundaries and separate an existing application into cohesive modules. Use when planning or implementing a module split, defining module ownership, or untangling responsibilities across modules."
+description: "Clarify business boundaries and separate an existing application into cohesive modules. Use when planning a module split, defining module ownership, or untangling responsibilities across modules."
 ---
 
 # Modularize

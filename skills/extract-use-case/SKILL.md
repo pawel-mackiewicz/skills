@@ -5,7 +5,7 @@ description: Extract one business use case across all participating modules from
 
 # Extract one use case
 
-Read the project's [modularize](../modularize/SKILL.md) plan and progress.
+Read the project's agreed modularization plan and its recorded progress.
 Start with the user's chosen use case or the next clear one in the plan. If the
 plan names only a module, choose one user-visible or system-triggered outcome.
 
