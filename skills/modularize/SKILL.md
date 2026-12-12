@@ -1,46 +1,36 @@
 ---
 name: modularize
-description: "Clarify business boundaries and separate an existing application into cohesive modules. Use when planning a module split, defining module ownership, or untangling responsibilities across modules."
+description: "Create or revise a plan to split an application into business modules. Define module ownership, public entry points, and allowed dependencies in the plan."
 ---
 
 # Modularize
 
-Establish clear ownership before moving code. Preserve existing behavior and the
-application's storage and execution model unless the task changes them.
+Produce a module split plan in the project's planning format. Preserve existing
+behavior, storage and execution unless the user asks for changes.
 
-## Clarify boundaries
+## Define the boundaries
 
-Read the project's domain rules and architecture decisions, then trace representative
-flows through the code. Derive modules from business responsibilities and concepts
-that change together.
+Read the project's domain rules and architecture decisions, then trace
+representative flows. Group business responsibilities that change together.
 
 - Give business rules, workflows, data and lifecycles clear owners. Separate
-  orchestration from the core operations it coordinates, and distinguish lasting
+  orchestration from the operations it coordinates, and distinguish lasting
   business entities from execution results and screen representations.
-- Define module entry points and allowed dependencies. Give combined read models
-  an owner while respecting the project's read and write conventions.
-- Keep shared infrastructure small. Resolve mixed responsibilities rather than
-  moving existing coupling into a shared package.
+- Define public entry points and allowed dependencies. Give combined read models
+  an owner and follow the project's read and write conventions.
+- Place mixed responsibilities with their owners and keep shared infrastructure
+  small.
 
-## Refactor in order
+## Plan the extraction
 
-1. Define responsibilities, owners and dependency direction.
-2. Choose one business use case. Describe every participating module's part
-   and the intended flow, then review that high-level plan before implementation.
-3. Extract all participating modules' parts of that use case, updating callers
-   and wiring. Remove superseded paths and verify the whole flow before choosing
-   another use case.
+Record the ownership map and describe how the split will proceed one business
+use case at a time. The plan should cover three steps for each use case.
 
-Move the behavior needed for the chosen use case, including its domain classes
-and rules. Update other consumers when shared definitions move. Physical
-separation should reflect ownership; keep required atomic operations intact
-across modules.
+1. Review the participating modules and intended flow.
+2. Move the behavior, domain rules and ports to their owners. Update callers and
+   wiring, remove superseded paths, and preserve operations that must stay atomic.
+3. Verify the complete flow before starting another use case.
 
-## Match the requested scope
-
-For planning, produce a short ownership map and the high-level order above in the
-project's planning format. Leave package layout, exact interfaces and extraction
-order to the implementer unless the user asks for those details.
-
-For implementation, use [Extract one use case](../extract-use-case/SKILL.md)
-to carry the plan into working code one business operation at a time.
+Keep the plan at the level of business responsibilities and flows unless the
+user asks for package layout, exact interfaces or an extraction order.
+Implementation follows [Extract one use case](../extract-use-case/SKILL.md).

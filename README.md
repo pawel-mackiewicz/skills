@@ -36,7 +36,7 @@ If Codex does not show a skill after installation, restart it.
 | `grill-with-docs` | Stress-test a design and record its domain decisions. |
 | `grilling` | Work through a plan's open decisions. |
 | `implement` | Implement agreed backend, frontend, or full-stack behavior using existing app conventions. |
-| `modularize` | Clarify business boundaries and extract modules incrementally. |
+| `modularize` | Create or revise a plan to split an application into business modules. |
 | `principle-build-the-lever` | Build a rerunnable tool for work that goes beyond a few obvious edits. |
 | `prototype` | Explore a design question with a throwaway prototype. |
 | `research` | Investigate primary sources and save the findings. |
