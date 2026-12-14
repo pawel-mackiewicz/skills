@@ -29,6 +29,8 @@ If Codex does not show a skill after installation, restart it.
 
 | Skill | Purpose |
 | --- | --- |
+| `after-implementation` | Discuss corrections and propose ways to prevent similar rework. |
+| `before-implementation` | Clarify open scope decisions and check terminology before coding. |
 | `building-pydantic-ai-agents` | Build agents with Pydantic AI. |
 | `check-domain-rules` | Review current changes for domain rules outside the domain layer. |
 | `domain-modeling` | Keep domain terms and decisions clear. |

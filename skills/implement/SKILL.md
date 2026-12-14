@@ -7,6 +7,8 @@ description: Implement an agreed backend, frontend, or full-stack feature, fix, 
 
 Turn the agreed behavior into working application code. Read the task and accepted decisions, then follow the instructions and patterns in each repository being changed.
 
+If you haven't already applied [Before implementation](../before-implementation/SKILL.md) to this change, do so before editing. Carry forward decisions the user has already made.
+
 ## Choose the relevant guidance
 
 - Read [BACKEND.md](BACKEND.md) for business rules, application use cases, APIs, persistence, or background processing. This also applies to application and storage logic that runs locally in a client app.
@@ -32,3 +34,5 @@ Load only the guidance relevant to the task. These guides describe responsibilit
 - After every implementation and its checks, run [Review boundaries](../review-boundaries/SKILL.md) in a fresh-context subagent before reporting completion. Give it the task requirements and change scope, without implementation reasoning or suggested findings. Address concrete violations within the task and verify fixes; report larger design proposals as follow-ups.
 - Update concise usage docs and the task's status only when the behavior is complete. Record significant design decisions and their rationale in the project's ADRs; follow [ADR guidance](../domain-modeling/ADR-FORMAT.md) for what belongs there.
 - When committing is authorized, commit only the task's changes after the required checks pass. Use a one-line conventional commit message. Report what works, what was verified, and any remaining limitation.
+
+If the user later requests a correction to completed work, follow [After implementation](../after-implementation/SKILL.md).

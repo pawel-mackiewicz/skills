@@ -12,3 +12,6 @@ to cover that case. Wait for agreement before implementing that behavior.
 Before proposing a new name, check existing terminology in related APIs,
 domain models and documentation. Prefer consistent naming unless there is
 a reason to diverge.
+
+Once the scope is clear, continue with [Implement](../implement/SKILL.md)
+if the user requested working code.
