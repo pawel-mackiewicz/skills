@@ -1,9 +1,29 @@
 ---
 name: after-implementation
-description: Discuss post-implementation corrections with the user and look for ways to prevent similar rework.
+description: Finish every implementation after verification. Review boundaries, update documentation and task status, handle authorized commits and merges, and report results. Also use for requested corrections.
 ---
 
 # After implementation
+
+For a new request to correct completed work, start with [Handle a requested correction](#handle-a-requested-correction).
+
+## Finish every implementation
+
+- After checks, run [Review boundaries](../review-boundaries/SKILL.md) in a fresh-context subagent. Give it the task requirements and change scope without implementation reasoning or suggested findings. Fix concrete violations within scope and verify the fixes. Report larger design proposals as follow-ups.
+- Once the behavior is complete, update concise usage docs and the task's status. Record significant design decisions and their rationale in the project's ADRs following [ADR guidance](../domain-modeling/ADR-FORMAT.md).
+- When authorized, commit only the task's changes after the required checks pass. Use a one-line conventional commit message.
+
+## Merge from a separate workspace
+
+If you implemented the change in a separate workspace or worktree, identify the parent branch the workspace started from. After checks and review pass, ask the user whether to merge the task into that branch by name. Include any necessary task-only commit in the request. Wait for approval unless the user already authorized these steps. If they decline, leave the changes in the workspace.
+
+Once approved, ensure the reviewed changes are committed on the task branch. Then pull the latest upstream changes into the parent branch before merging the task branch. Other agents may be working concurrently. Preserve their work, resolve conflicts, and rerun affected checks on the combined result. If the parent advances during integration, incorporate those changes and repeat the affected checks. Before reporting completion, verify that the parent branch contains the reviewed changes and the affected checks pass. Push only if explicitly requested.
+
+## Report the result
+
+Report what works, what was verified, any merge outcome, and remaining limitations.
+
+## Handle a requested correction
 
 When completed work needs a fix or change, discuss with the user whether anything
 could have been clarified before implementation. If an earlier question or

@@ -27,12 +27,8 @@ Load only the guidance relevant to the task. These guides describe responsibilit
 - Connect real application services and data sources. Keep prototype fixtures, fixed example dates, debug controls, and auth bypasses out of production code.
 - Handle validation, missing data, and failures according to the contract. Distinguish a failed write from a successful write followed by a failed refresh or delivery, so callers can recover without repeating a completed operation.
 
-## Verify and finish
+## Verify the implementation
 
 - Verify the behavior through its real entry point and affected boundaries. Use isolated dependencies or test data when exercising writes; include the relevant checks from the selected guides.
 - Add or update tests where the changed behavior needs coverage, using the repository's style. Focus on observable outcomes and meaningful failure cases, and run checks appropriate to the change.
-- After every implementation and its checks, run [Review boundaries](../review-boundaries/SKILL.md) in a fresh-context subagent before reporting completion. Give it the task requirements and change scope, without implementation reasoning or suggested findings. Address concrete violations within the task and verify fixes; report larger design proposals as follow-ups.
-- Update concise usage docs and the task's status only when the behavior is complete. Record significant design decisions and their rationale in the project's ADRs; follow [ADR guidance](../domain-modeling/ADR-FORMAT.md) for what belongs there.
-- When committing is authorized, commit only the task's changes after the required checks pass. Use a one-line conventional commit message. Report what works, what was verified, and any remaining limitation.
-
-If the user later requests a correction to completed work, follow [After implementation](../after-implementation/SKILL.md).
+- After every implementation and its checks, run [After implementation](../after-implementation/SKILL.md).
