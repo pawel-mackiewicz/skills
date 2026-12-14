@@ -11,6 +11,7 @@ For a new request to correct completed work, start with [Handle a requested corr
 
 - After checks, run [Review boundaries](../review-boundaries/SKILL.md) in a fresh-context subagent. Give it the task requirements and change scope without implementation reasoning or suggested findings. Fix concrete violations within scope and verify the fixes. Report larger design proposals as follow-ups.
 - Once the behavior is complete, update concise usage docs and the task's status. Record significant design decisions and their rationale in the project's ADRs following [ADR guidance](../domain-modeling/ADR-FORMAT.md).
+- If the user made corrections at any point in the task, [review them together and propose reusable rules for approval](#handle-a-requested-correction).
 - When authorized, commit only the task's changes after the required checks pass. Use a one-line conventional commit message.
 
 ## Merge from a separate workspace
@@ -25,11 +26,18 @@ Report what works, what was verified, any merge outcome, and remaining limitatio
 
 ## Handle a requested correction
 
-When completed work needs a fix or change, discuss with the user whether anything
-could have been clarified before implementation. If an earlier question or
-decision could have prevented the rework, propose one small rule for
-[Before implementation](../before-implementation/SKILL.md). Wait for approval
-before changing that skill.
+Use [Implement](../implement/SKILL.md) for agreed corrections. Gather all user
+corrections across the task, including follow-up messages and review comments.
 
-Use [Implement](../implement/SKILL.md) for the agreed correction. The correction
-can proceed independently of approval for the proposed rule.
+Before reporting completion, review the corrections together. Discuss with the
+user what could have been clarified earlier. If an earlier question or decision
+could have prevented rework, include a small rule for
+[Before implementation](../before-implementation/SKILL.md) in your proposal.
+
+Present reusable rules together for approval, naming the skill or project agent
+instructions each would update. For example, after requests to add and shorten
+class docstrings, propose “Give every new class a concise docstring describing
+its responsibility.”
+
+Wait for the user's approval before editing skills or agent instructions. Apply
+only the approved rules. The requested corrections can proceed independently.
