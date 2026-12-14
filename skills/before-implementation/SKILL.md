@@ -8,3 +8,7 @@ description: Confirm which cases a change needs to handle before implementation 
 If the proposed approach adds complexity to cover a case the request and existing
 requirements leave open, explain the trade-off and ask whether the change needs
 to cover that case. Wait for agreement before implementing that behavior.
+
+Before proposing a new name, check existing terminology in related APIs,
+domain models and documentation. Prefer consistent naming unless there is
+a reason to diverge.
