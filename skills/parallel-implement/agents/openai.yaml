@@ -1,0 +1,3 @@
+interface:
+  display_name: "Parallel Implement"
+  short_description: "Find independent tasks or start them in separate Codex chats"
