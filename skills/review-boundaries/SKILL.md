@@ -26,6 +26,7 @@ Wait for the review before reporting implementation complete. Fix concrete findi
 - Use the supplied task scope or diff. Inspect Git status and staged, unstaged, and relevant untracked changes. If implementation is already committed, inspect its commits rather than treating an empty working tree as an empty review.
 - Read applicable project instructions, domain terms, rules, module contracts, and relevant ADRs when present. Check selected and deferred decisions before recommending a change. Missing documentation alone is not a finding.
 - Trace the changed behavior through entry points, callers, state changes, persistence, external effects, and read models. Inspect enough surrounding code to identify who owns each decision and transaction.
+- Compare the implementation with similar completed workflows. Flag unnecessary abstractions and unexplained departures from established patterns, even when dependency rules are met.
 - Include adjacent design problems that the implementation exposes or worsens, clearly labelled as pre-existing. Keep unrelated repository debt outside the review.
 
 ## Examine ownership and boundaries

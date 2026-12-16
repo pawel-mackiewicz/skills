@@ -16,6 +16,11 @@ modules. Reuse an agreed plan. If ownership or flow is still open, review it
 with the user before moving code. Decide interfaces and wiring during
 implementation.
 
+Before editing, find the closest completed extraction in the target module.
+Use it as the reference for structure, transactions, error handling, logging,
+wiring and tests. Preserve the original behavior and explain any requirement
+that calls for a different approach.
+
 ## Move the workflow
 
 - Move each step and its business rules to the owning module. Use the project's
