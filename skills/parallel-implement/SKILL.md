@@ -33,8 +33,12 @@ Explain any shortfall.
    pending launches before retrying. Link the chats, report any launch failures
    and stop. The user reviews each task in its own chat.
 
-## Follow-up
+## Push after the last merge
 
-When asked to push after the last merge, wait for all selected tasks to be
-merged and verified. Confirm the parent branch contains every change, push
-it once and verify the remote commit.
+When asked to push, wait for all selected tasks to be merged and verified.
+Confirm the parent branch contains every change. On that branch, use the
+project's commands to regenerate all tracked API contracts, including every
+OpenAPI variant. Review the full diff, resolve unexpected changes and commit
+any needed updates. Verify that regenerating from the final commit leaves
+no diff. Repeat the checks if the branch advances. Push the verified commit
+once and check the remote commit.
