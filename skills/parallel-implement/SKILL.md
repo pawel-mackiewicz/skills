@@ -7,7 +7,9 @@ description: Find independent implementation tasks in a spec, tickets, refactori
 
 Check the source, current code and work already underway. Choose tasks that can
 each be implemented, tested and merged from the same revision in any order.
-Flag shared edits. Explain any shortfall or dependency.
+Prefer tasks with little overlap. Flag shared files and distinguish edits
+that may need merge cleanup from changes that depend on another task's behavior.
+Explain any shortfall.
 
 - **Find or suggest** — propose the tasks and stop.
 - **Start or launch** — use the named tasks or select the requested number.
@@ -26,6 +28,13 @@ Flag shared edits. Explain any shortfall or dependency.
 
    > Use $implement for <task> in <source>.
 
-4. Verify each chat started with the intended settings and separate checkout.
-   Check pending launches before retrying. Link the chats, report any launch
-   failures and stop. The user reviews each task in its own chat.
+4. Verify each chat uses the intended model and reasoning effort and has its
+   own worktree with a named branch starting at the recorded commit. Check
+   pending launches before retrying. Link the chats, report any launch failures
+   and stop. The user reviews each task in its own chat.
+
+## Follow-up
+
+When asked to push after the last merge, wait for all selected tasks to be
+merged and verified. Confirm the parent branch contains every change, push
+it once and verify the remote commit.
