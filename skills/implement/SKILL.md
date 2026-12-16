@@ -21,7 +21,8 @@ Load only the guidance relevant to the task. These guides describe responsibilit
 
 - Start with the closest existing flow and its tests. Identify the entry point, business rules, data reads and writes, and observable result before editing; expand discovery only when the change requires it.
 - Implement the smallest complete path through the affected layers, including registration, dependency wiring, callers, and affected mocks. Follow existing contracts and make intentional contract changes consistent across their consumers.
-- Preserve the app's storage, synchronization, and execution model. Put behavior in the layer that already owns it and reuse existing abstractions before adding new ones.
+- Preserve the app's storage, synchronization, and execution model. Put behavior in the layer that already owns it.
+- Always check the repository for existing patterns that solve the same problem. Reuse them unless the requirements justify a different approach.
 - Add concise "why" comments next to code that implements business rules or policy decisions. Explain the business goal, stakeholder interest, or constraint behind the behavior using the agreed requirements; focus on rationale the code alone cannot convey. Update these comments when the rule changes.
 - Keep comments and docstrings focused on the current purpose or reason, stated directly in simple language. Omit unnecessary exclusions, comparisons with old behavior, and implementation history. For example, prefer `"""Preview editable instructions"""` over `"""Preview editable instructions without history or retired business hours."""`. Mention an exclusion only when it is needed to understand a rule or constraint.
 - Connect real application services and data sources. Keep prototype fixtures, fixed example dates, debug controls, and auth bypasses out of production code.
