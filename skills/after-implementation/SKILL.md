@@ -1,6 +1,6 @@
 ---
 name: after-implementation
-description: Finish every implementation after verification. Review boundaries, update documentation and task status, handle authorized commits and merges, and report results. Also use for requested corrections.
+description: Finish every implementation after verification. Review boundaries and tests, update documentation and task status, handle authorized commits and merges, and report results. Also use for requested corrections.
 ---
 
 # After implementation
@@ -9,7 +9,10 @@ For a new request to correct completed work, start with [Handle a requested corr
 
 ## Finish every implementation
 
-- After checks, run [Review boundaries](../review-boundaries/SKILL.md) in a fresh-context subagent. Give it the task requirements and change scope without implementation reasoning or suggested findings. Fix concrete violations within scope and verify the fixes. Report larger design proposals as follow-ups.
+Run each review below in a separate new subagent with no inherited conversation history. Use `fork_turns="none"` when available. Give each reviewer only the task requirements, change scope, and relevant skill and project paths. Omit implementation reasoning, suggested findings, and prior review results. Wait for each review before acting on its findings.
+
+- After checks, run [Review boundaries](../review-boundaries/SKILL.md). Fix concrete violations within scope and verify the fixes. Report larger design proposals as follow-ups.
+- Then run [Review tests](../review-tests/SKILL.md) against the final changes, even when no test files changed. Fix weak tests, add tests for uncovered behavior within scope, and rerun affected checks.
 - Once the behavior is complete, update concise usage docs and the task's status. Record significant design decisions and their rationale in the project's ADRs following [ADR guidance](../domain-modeling/ADR-FORMAT.md).
 - If the user made corrections at any point in the task, [review them together and propose reusable rules for approval](#handle-a-requested-correction).
 - When authorized, commit only the task's changes after the required checks pass. Use a one-line conventional commit message.
@@ -22,7 +25,7 @@ Once approved, ensure the reviewed changes are committed on the task branch. The
 
 ## Report the result
 
-Report what works, what was verified, any merge outcome, and remaining limitations.
+Report what works, what was verified, any merge outcome, and remaining limitations. Briefly summarize which tests you fixed or added, what behavior they cover, and whether the affected checks passed.
 
 ## Handle a requested correction
 

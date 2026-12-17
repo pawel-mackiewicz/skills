@@ -29,7 +29,7 @@ If Codex does not show a skill after installation, restart it.
 
 | Skill | Purpose |
 | --- | --- |
-| `after-implementation` | Review and document completed work, handle authorized commits and merges, report results, and discuss corrections. |
+| `after-implementation` | Review boundaries and tests, document completed work, handle authorized commits and merges, report results, and discuss corrections. |
 | `before-implementation` | Clarify open scope decisions and check terminology before coding. |
 | `building-pydantic-ai-agents` | Build agents with Pydantic AI. |
 | `check-domain-rules` | Review current changes for domain rules outside the domain layer. |
@@ -44,6 +44,7 @@ If Codex does not show a skill after installation, restart it.
 | `prototype` | Explore a design question with a throwaway prototype. |
 | `research` | Investigate primary sources and save the findings. |
 | `review-boundaries` | Review implementation boundaries in a fresh context. |
+| `review-tests` | Check whether tests catch meaningful regressions, miss important cases, or duplicate coverage. |
 | `setup-matt-pocock-skills` | Set up a project's issue tracker and domain docs. |
 | `to-spec` | Turn agreed decisions into a specification. |
 | `to-tickets` | Split a specification into implementation tickets. |
