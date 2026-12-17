@@ -5,6 +5,7 @@ Use this guide for business and data behavior, whether it runs on a server, in a
 ## Locate ownership
 
 - Keep business decisions, invariants, and calculations in the existing domain or business logic layer. Keep application flows focused on coordinating those rules, persistence, and external effects.
+- Keep workflow sequencing explicit in the owning use case. Do not pass use-case methods or business operations as callbacks into modules or other use cases. Expose operations through module APIs and let the workflow coordinate them.
 - Keep transport handling and storage details at their existing boundaries. Reuse the project's service, repository, port, or adapter patterns where present; introduce abstractions only when the change needs them.
 - Route state changes through the established application entry point. UI triggers, API handlers, and background jobs should call the same business behavior when they perform the same operation.
 - When adding a command or use case, follow nearby request, result, error, and dependency conventions. Register it where callers obtain application services and update affected service contracts, factories, and mocks.

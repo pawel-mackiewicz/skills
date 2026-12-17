@@ -34,7 +34,7 @@ Wait for the review before reporting implementation complete. Fix concrete findi
 Apply these questions to the changed flow using the project's architecture:
 
 - **Business ownership:** Which module owns the concept, its invariants, and allowed transitions? Are other layers deciding or duplicating those rules? Are transport, storage, or UI concerns shaping business objects?
-- **Workflow ownership:** Who coordinates the complete operation and its follow-ups? Do callers reach into another use case's internal transaction phases? Does a core operation depend on an optional agent, delivery, or presentation workflow?
+- **Workflow ownership:** Who coordinates the complete operation and its follow-ups? Do callers reach into another use case's internal transaction phases? Does a core operation depend on an optional agent, delivery, or presentation workflow? Do callbacks hide business operations, transaction ordering or follow-up actions from the owning workflow?
 - **Lifecycles:** Does one abstraction combine a durable business entity, an execution attempt, a completed result, and screen state? Can one outlive, replace, or retry independently of another? Check identity, sources, approval, and freshness.
 - **Dependencies and contracts:** Do writes use the owning module's entry point, or bypass it through tables and internal services? Do public types expose implementation details? Which changes force unrelated modules to change together, and why?
 - **Consistency and effects:** Are changes that must succeed together atomic? Who owns commit, rollback, result publication, and resource cleanup? Can retries, concurrent changes, cancellation, or partial delivery produce a result that disagrees with saved state?
