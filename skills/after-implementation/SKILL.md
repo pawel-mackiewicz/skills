@@ -30,14 +30,13 @@ Use [Implement](../implement/SKILL.md) for agreed corrections. Gather all user
 corrections across the task, including follow-up messages and review comments.
 
 Before reporting completion, review the corrections together. Discuss with the
-user what could have been clarified earlier. If an earlier question or decision
-could have prevented rework, include a small rule for
-[Before implementation](../before-implementation/SKILL.md) in your proposal.
+user what guidance would have improved the result at any stage of the task.
 
-Present reusable rules together for approval, naming the skill or project agent
-instructions each would update. For example, after requests to add and shorten
-class docstrings, propose “Give every new class a concise docstring describing
-its responsibility.”
+For each reusable lesson, identify the guidance agents will consult when
+making the relevant decision. Prefer revising an existing rule over adding
+a duplicate.
 
-Wait for the user's approval before editing skills or agent instructions. Apply
-only the approved rules. The requested corrections can proceed independently.
+Present proposed changes together for approval. Name each target file, show
+the proposed wording, and explain how it would prevent the issue. Apply only
+the changes the user approves, directly in the chosen files. The requested
+corrections can proceed independently.
