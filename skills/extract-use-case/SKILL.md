@@ -23,10 +23,12 @@ that calls for a different approach.
 
 ## Move the workflow
 
-- Move each step and its business rules to the owning module. Use the project's
-  module entry points and dependency rules.
-- Keep cross-module sequencing in the workflow. Preserve when callers see
-  success, the order of effects, and which changes must succeed or fail together.
+- Move each business rule and its exceptions into the owning module. When
+  callers have different permissions to bypass a rule, expose operations that
+  enforce those differences. Keep the workflow responsible for sequencing.
+- Use the project's module entry points and dependency rules. Preserve when
+  callers see success, the order of effects, and which changes must succeed
+  or fail together.
 - Update callers, wiring, and tests. Remove old paths once callers have moved
   and the replacement covers their behavior.
 
